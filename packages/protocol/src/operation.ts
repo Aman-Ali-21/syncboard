@@ -33,5 +33,9 @@ export const operationSchema = z.discriminatedUnion('type', [
 
 export type Operation = z.infer<typeof operationSchema>;
 
+type WithoutId<O> = O extends unknown ? Omit<O, 'opId'> : never;
+/** What someone wants to change, before it is sent as an operation with its own id. */
+export type Change = WithoutId<Operation>;
+
 export const canApply = (role: Role, type: Operation['type']): boolean =>
   role === 'owner' || (role === 'editor' && type !== 'board.rename');

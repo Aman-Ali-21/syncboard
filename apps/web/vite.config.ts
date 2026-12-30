@@ -7,6 +7,9 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
-    proxy: { '/health': 'http://127.0.0.1:3000' },
+    // Page addresses must not start with these: /invite is a page, /invites is the API.
+    proxy: Object.fromEntries(
+      ['/health', '/auth', '/boards', '/invites'].map((path) => [path, 'http://127.0.0.1:3000']),
+    ),
   },
 });

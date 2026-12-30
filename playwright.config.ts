@@ -6,6 +6,9 @@ export default defineConfig({
   testDir: 'tests/e2e',
   forbidOnly: isCI,
   reporter: 'list',
+  // Several browsers at once can starve the databases on a small machine.
+  workers: 1,
+  timeout: 60_000,
   use: { baseURL: 'http://localhost:5173', trace: 'retain-on-failure' },
   projects: [
     {

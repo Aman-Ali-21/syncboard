@@ -4,7 +4,7 @@ import {
   errorSchema,
   inviteSchema,
   snapshotSchema,
-  type Operation,
+  type Change,
   type Role,
   type User,
 } from '@syncboard/protocol';
@@ -30,8 +30,6 @@ export const createInvite = async (owner: Person, boardId: string, role: Role): 
 
 export const join = async (owner: Person, boardId: string, guest: Person, role: Role) =>
   guest.client.post('/invites/accept', { token: await createInvite(owner, boardId, role) });
-
-type Change = Operation extends infer O ? (O extends Operation ? Omit<O, 'opId'> : never) : never;
 
 export const send = (person: Person, boardId: string, change: Change) =>
   person.client.post(`/boards/${boardId}/ops`, { opId: randomUUID(), ...change });
