@@ -1,20 +1,10 @@
-import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import pg from 'pg';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
+import { createTestDatabase } from '../testing/database.js';
 import { runMigrations } from './migrate.js';
 
-let postgres: StartedPostgreSqlContainer;
-
-beforeAll(async () => {
-  postgres = await new PostgreSqlContainer('postgres:18.7-alpine').start();
-});
-
-afterAll(async () => {
-  await postgres.stop();
-});
-
 it('migrates an empty database and changes nothing when run again', async () => {
-  const url = postgres.getConnectionUri();
+  const url = await createTestDatabase();
   const appliedMigrations = async () => {
     const client = new pg.Client({ connectionString: url });
     await client.connect();

@@ -1,6 +1,6 @@
 # SyncBoard: Phase 1 plan
 
-Status: **waiting for Aman's approval.** No Phase 1 code has been written.
+Status: **approved 2026-12-30, in progress.**
 Versions checked on 2026-12-30.
 
 ## Goal
