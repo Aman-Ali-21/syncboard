@@ -1,9 +1,12 @@
 import { Redis } from 'ioredis';
 import pg from 'pg';
 import type { Config } from './config.js';
+import { createDb, type Db } from './db/client.js';
 import type { HealthChecks } from './health/readiness.js';
 
 export interface Services {
+  db: Db;
+  redis: Redis;
   checks: HealthChecks;
   close: () => Promise<void>;
 }
@@ -31,6 +34,8 @@ export function connectServices(
   });
 
   return {
+    db: createDb(pool),
+    redis,
     checks: { postgres: () => pool.query('select 1'), redis: () => redis.ping() },
     close: async () => {
       redis.disconnect();

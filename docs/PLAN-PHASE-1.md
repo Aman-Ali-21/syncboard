@@ -48,7 +48,7 @@ Outsiders get 404, so they cannot tell whether a board exists. A board always ke
 - **Passwords:** Node's built-in `scrypt` with a random salt, 12 to 128 characters. No extra dependency.
 - **Sessions:** a random token in an `HttpOnly`, `SameSite=Lax` cookie, also `Secure` in production. Only its hash is stored. Sessions last 30 days, and signing out deletes them.
 - **CSRF:** requests that change data must come from the app's own origin and use JSON.
-- **Rate limits:** sign-up and sign-in are limited per address and per email, with counts in Redis.
+- **Rate limits:** sign-up and sign-in are limited per address and per email, with counts in Redis. A small helper does this, so no rate-limit package is needed.
 - **Sign-in errors** never reveal whether the email exists. Sign-up does say when an email is taken; avoiding that needs an email service.
 - **Invite tokens** go after `#` in the link, so they do not reach server logs. Only their hash is stored.
 - **Every request** checks membership again and has a size limit.
@@ -59,7 +59,6 @@ Outsiders get 404, so they cannot tell whether a board exists. A board always ke
 |---|---|---|
 | `@fastify/cookie` | 11.1.6 | Session cookie |
 | `@fastify/helmet` | 13.2.1 | Security headers |
-| `@fastify/rate-limit` | 11.3.1 | Sign-in limits |
 | `react-router` | 8.5.5 | Sign-in, boards, board and invite pages |
 | `@testing-library/user-event` | 14.6.15 | Realistic form tests |
 

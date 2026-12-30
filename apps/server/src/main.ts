@@ -1,3 +1,4 @@
+import { registerApi } from './api.js';
 import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
 import { connectServices } from './services.js';
@@ -10,6 +11,7 @@ const services = connectServices(config, (service, error) => {
 });
 const app = buildApp({ checks: services.checks, logger: { level: config.LOG_LEVEL } });
 app.addHook('onClose', () => services.close());
+await registerApi(app, { ...services, appOrigin: config.APP_ORIGIN });
 
 shutdownOnSignal({
   signals: process,

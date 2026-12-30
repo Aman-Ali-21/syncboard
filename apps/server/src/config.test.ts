@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from './config.js';
 
-const valid = { DATABASE_URL: 'postgres://u:p@localhost/db', REDIS_URL: 'redis://localhost' };
+const valid = {
+  DATABASE_URL: 'postgres://u:p@localhost/db',
+  REDIS_URL: 'redis://localhost',
+  APP_ORIGIN: 'http://localhost:5173',
+};
 
 describe('loadConfig', () => {
   it('fills in defaults and converts the port to a number', () => {
@@ -13,7 +17,12 @@ describe('loadConfig', () => {
   });
 
   it('names every missing setting', () => {
-    expect(() => loadConfig({})).toThrow(/DATABASE_URL, REDIS_URL/);
+    expect(() => loadConfig({})).toThrow(/DATABASE_URL, REDIS_URL, APP_ORIGIN/);
+  });
+
+  it('refuses an app origin with a path', () => {
+    const load = () => loadConfig({ ...valid, APP_ORIGIN: 'https://example.com/app' });
+    expect(load).toThrow(/APP_ORIGIN/);
   });
 
   it('does not reveal the value of an invalid setting', () => {

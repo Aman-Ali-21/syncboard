@@ -1,13 +1,15 @@
 import fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify';
 import { checkReadiness, type HealthChecks } from './health/readiness.js';
 
+const MAX_BODY_BYTES = 64 * 1024;
+
 export interface AppOptions {
   checks: HealthChecks;
   logger?: FastifyServerOptions['logger'];
 }
 
 export function buildApp({ checks, logger = false }: AppOptions): FastifyInstance {
-  const app = fastify({ logger });
+  const app = fastify({ logger, bodyLimit: MAX_BODY_BYTES });
 
   // A kept-alive connection would otherwise hold up shutdown after its last response.
   let closing = false;
