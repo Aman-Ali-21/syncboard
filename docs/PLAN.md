@@ -23,7 +23,7 @@ Not in Phase 0: accounts, boards, operations, WebSockets, or any product table. 
 
 - **Workspace:** pnpm workspaces, without Turborepo. Four packages do not justify another tool.
 - **Shared packages:** `domain` and `protocol` compile to `dist` using TypeScript project references, so client and server run the same code.
-- **Ports:** web 5173, server 3000, Postgres **5433**, Redis 6379. These avoid the default ports, which other local projects often use.
+- **Ports:** web 5173, server 3000, Postgres **5434**, Redis **6380**. These avoid the default ports, which other local projects often use.
 - **Dependencies:** exact versions and a committed lockfile. Packages for later phases are added when first used.
 
 ## Versions
