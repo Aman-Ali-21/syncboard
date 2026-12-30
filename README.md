@@ -2,7 +2,7 @@
 
 A shared Kanban board that stays correct when several people edit at once or lose their connection. Every change is ordered by the server, so all clients end up in the same state.
 
-**Status:** Phase 0 is complete; phases run from 0 to 7. The project setup, server health checks and web shell work. Accounts, boards and live sync are not built yet.
+**Status:** Phase 1 of 0 to 7 is built. You can create an account, make boards, invite people as editors or viewers, and work with lists and cards. Live updates, offline edits and drag and drop are not built yet, so reload the page to see other people's changes.
 
 ## Run it
 
@@ -14,7 +14,7 @@ cp .env.example .env
 pnpm dev
 ```
 
-Open <http://localhost:5173>. The page should say "All services running". Ctrl+C stops the apps, and `pnpm services:down` stops Postgres and Redis but keeps their data.
+Open <http://localhost:5173>. Create an account to start. <http://localhost:5173/status> shows whether the server, Postgres and Redis are running. Ctrl+C stops the apps, and `pnpm services:down` stops Postgres and Redis but keeps their data.
 
 ## Commands
 
@@ -29,7 +29,13 @@ Open <http://localhost:5173>. The page should say "All services running". Ctrl+C
 
 ## Stack
 
-React, Vite and Tailwind CSS; Fastify, PostgreSQL with Drizzle, and Redis; Zod for messages shared by client and server; Vitest, fast-check, Testcontainers and Playwright for tests.
+React, React Router, Vite and Tailwind CSS; Fastify, PostgreSQL with Drizzle, and Redis; Zod for messages shared by client and server; Vitest, fast-check, Testcontainers and Playwright for tests.
+
+## Known limitations
+
+- A forgotten password cannot be reset, because there is no email service.
+- Archived lists and cards cannot be brought back.
+- An unused invite link cannot be cancelled. It expires after 7 days.
 
 ## Documentation
 

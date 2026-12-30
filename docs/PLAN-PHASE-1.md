@@ -1,6 +1,6 @@
 # SyncBoard: Phase 1 plan
 
-Status: **approved 2026-12-30, in progress.**
+Status: **built 2026-12-30.** CI still has to pass on a pull request.
 Versions checked on 2026-12-30.
 
 ## Goal
@@ -80,8 +80,8 @@ One at a time. Every task ends with lint, typecheck, tests and a summary.
 
 ## Phase 1 is done when
 
-- [ ] Every cell of the role table has a passing test over HTTP.
-- [ ] The two-person invite flow passes in a real browser.
+- [x] Every cell of the role table has a passing test over HTTP.
+- [x] The two-person invite flow passes in a real browser.
 - [ ] CI passes on the pull request.
-- [ ] README and architecture notes are updated.
+- [x] README and architecture notes are updated.
 - [ ] Decisions are explained and Aman has been asked three interview-style questions.
