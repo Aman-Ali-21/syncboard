@@ -3,7 +3,6 @@
  * for a new key between two others. They compare as plain strings and never end in "0".
  */
 const DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-const LAST = 'z';
 const FIRST_KEY = 'V';
 
 const isPositionKey = (key: string) => /^[0-9A-Za-z]*[1-9A-Za-z]$/.test(key);
@@ -14,15 +13,15 @@ const digitAt = (key: string, index: number) =>
 /** Steps the last useful digit up, so repeated appends add a character only every 61 keys. */
 function keyAfter(key: string): string {
   if (key === '') return FIRST_KEY;
-  const index = [...key].findIndex((digit) => digit !== LAST);
+  const index = key.search(/[^z]/);
   if (index === -1) return `${key}1`;
   return key.slice(0, index) + DIGITS.charAt(digitAt(key, index) + 1);
 }
 
 function keyBefore(key: string): string {
-  const index = [...key].findIndex((digit) => digit !== '0');
+  const index = key.search(/[^0]/);
   const digit = digitAt(key, index);
-  return key.slice(0, index) + (digit > 1 ? DIGITS.charAt(digit - 1) : `0${LAST}`);
+  return key.slice(0, index) + (digit > 1 ? DIGITS.charAt(digit - 1) : '0z');
 }
 
 /** Returns a key that sorts strictly between two others. `null` means the start or the end. */
