@@ -1,6 +1,6 @@
 # SyncBoard: Phase 0 plan
 
-Status: **waiting for Aman's approval.** No code has been written.
+Status: **approved 2026-12-29, in progress.** CI still has to pass on GitHub.
 Source of truth: the Project 3 build guide. Versions checked on 2026-12-29.
 
 ## Goal
