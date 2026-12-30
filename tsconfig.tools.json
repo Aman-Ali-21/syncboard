@@ -1,5 +1,8 @@
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": { "types": ["node"], "outDir": "dist/tools" },
-  "include": ["*.config.ts", "packages/*/*.config.ts", "apps/*/*.config.ts"]
+  "compilerOptions": {
+    "types": ["node"],
+    "outDir": "dist/tools"
+  },
+  "include": ["*.config.ts", "packages/*/*.config.ts", "apps/*/*.config.ts", "tests/e2e/**/*.ts"]
 }
