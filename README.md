@@ -2,7 +2,7 @@
 
 A shared Kanban board that stays correct when several people edit at once or lose their connection. Every change is ordered by the server, so all clients end up in the same state.
 
-**Status:** Phase 0 of 7. The project setup, server health checks and web shell work. Accounts, boards and live sync are not built yet.
+**Status:** Phase 0 is complete; phases run from 0 to 7. The project setup, server health checks and web shell work. Accounts, boards and live sync are not built yet.
 
 ## Run it
 
@@ -36,3 +36,4 @@ React, Vite and Tailwind CSS; Fastify, PostgreSQL with Drizzle, and Redis; Zod f
 - [Architecture](docs/ARCHITECTURE.md)
 - [Why the server orders changes](docs/adr/0001-server-ordering.md)
 - [Phase 0 plan](docs/PLAN.md)
+- [Phase 1 plan](docs/PLAN-PHASE-1.md)

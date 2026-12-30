@@ -3,3 +3,4 @@ coverage/
 pnpm-lock.yaml
 docs/PLAN.md
 apps/server/src/db/migrations/meta/
+docs/PLAN-PHASE-1.md
