@@ -1,10 +1,11 @@
 import { z } from 'zod';
+import { label } from './text.js';
 
 const email = z.string().trim().toLowerCase().max(254).pipe(z.email());
 
 export const signUpSchema = z.strictObject({
   email,
-  name: z.string().trim().min(1).max(80),
+  name: label(80),
   password: z.string().min(12).max(128),
 });
 

@@ -4,6 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import type { Redis } from 'ioredis';
 import { authRoutes } from './auth/routes.js';
 import { Sessions } from './auth/sessions.js';
+import { boardRoutes } from './boards/routes.js';
 import type { Db } from './db/client.js';
 import { useErrorResponses } from './http/errors.js';
 import { requireSameOrigin } from './http/same-origin.js';
@@ -30,4 +31,5 @@ export async function registerApi(app: FastifyInstance, deps: ApiDeps): Promise<
 
   const sessions = new Sessions(deps.db, deps.appOrigin);
   authRoutes(app, { ...deps, sessions });
+  boardRoutes(app, { ...deps, sessions });
 }

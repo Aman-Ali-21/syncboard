@@ -1,3 +1,4 @@
+import { userSchema, type User } from '@syncboard/protocol';
 import type { FastifyInstance, InjectOptions, LightMyRequestResponse } from 'fastify';
 import { inject, vi } from 'vitest';
 import { registerApi } from '../api.js';
@@ -27,9 +28,17 @@ export class TestClient {
     return response;
   }
 
+  async signUp(name: string): Promise<User> {
+    const email = `${name.toLowerCase()}@example.com`;
+    const response = await this.post('/auth/sign-up', { email, name, password: 'correct horse' });
+    return userSchema.parse(response.json());
+  }
+
   get = (url: string) => this.send({ method: 'GET', url });
   post = (url: string, payload?: object) =>
     this.send({ method: 'POST', url, ...(payload ? { payload } : {}) });
+  patch = (url: string, payload: object) => this.send({ method: 'PATCH', url, payload });
+  delete = (url: string) => this.send({ method: 'DELETE', url });
 }
 
 export interface TestApi {
@@ -43,8 +52,10 @@ export interface TestApi {
 export async function startTestApi(appOrigin = APP_ORIGIN): Promise<TestApi> {
   const databaseUrl = await createTestDatabase();
   await runMigrations(databaseUrl);
+  // Files that run at the same time use different Redis databases, so counters never mix.
+  const redisUrl = `${inject('redisUrl')}/${process.env['VITEST_POOL_ID'] ?? '0'}`;
   const services = connectServices(
-    { DATABASE_URL: databaseUrl, REDIS_URL: inject('redisUrl') },
+    { DATABASE_URL: databaseUrl, REDIS_URL: redisUrl },
     () => undefined,
   );
   await vi.waitFor(() => services.checks.redis(), 5_000);

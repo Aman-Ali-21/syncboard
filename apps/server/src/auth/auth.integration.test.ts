@@ -16,7 +16,7 @@ afterAll(() => api.close());
 
 beforeEach(async () => {
   await api.services.db.delete(users);
-  await api.services.redis.flushall();
+  await api.services.redis.flushdb();
 });
 
 const ann = { email: 'ann@example.com', name: 'Ann', password: 'correct horse' };

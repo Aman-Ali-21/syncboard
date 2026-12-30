@@ -11,5 +11,8 @@
   },
   "devDependencies": {
     "fast-check": "5.0.1"
+  },
+  "dependencies": {
+    "@syncboard/protocol": "workspace:*"
   }
 }

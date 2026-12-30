@@ -5,8 +5,8 @@ export default defineConfig({
   test: {
     globalSetup: ['apps/server/src/testing/global-setup.ts'],
     include: ['apps/*/src/**/*.integration.test.ts'],
-    // One file at a time: starting many containers at once can overwhelm a small machine.
-    fileParallelism: false,
+    // Files share one Postgres and one Redis. Two at a time keeps small machines responsive.
+    maxWorkers: 2,
     testTimeout: 30_000,
     hookTimeout: 120_000,
   },

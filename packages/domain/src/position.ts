@@ -1,3 +1,5 @@
+import { POSITION_KEY } from '@syncboard/protocol';
+
 /**
  * Position keys are base-62 fractions written without the leading "0.", so there is always room
  * for a new key between two others. They compare as plain strings and never end in "0".
@@ -5,7 +7,7 @@
 const DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 const FIRST_KEY = 'V';
 
-const isPositionKey = (key: string) => /^[0-9A-Za-z]*[1-9A-Za-z]$/.test(key);
+const isPositionKey = (key: string) => POSITION_KEY.test(key);
 
 const digitAt = (key: string, index: number) =>
   index < key.length ? DIGITS.indexOf(key.charAt(index)) : 0;
