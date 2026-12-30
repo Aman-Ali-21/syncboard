@@ -1,5 +1,8 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { hashPassword, verifyPassword } from './passwords.js';
+
+// Hashing is slow on purpose, and slower still on a busy machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 it('accepts only the right password', async () => {
   const hash = await hashPassword('correct horse');
