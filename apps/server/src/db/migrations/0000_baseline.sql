@@ -1,0 +1,1 @@
+-- Empty baseline. Product tables start in Phase 1.

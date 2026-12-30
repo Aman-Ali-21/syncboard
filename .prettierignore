@@ -2,3 +2,4 @@ dist/
 coverage/
 pnpm-lock.yaml
 docs/PLAN.md
+apps/server/src/db/migrations/meta/
